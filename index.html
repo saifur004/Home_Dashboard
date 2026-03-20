@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=1920">
 <title>Saifur's Home — Kokkola</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,283 +10,707 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#07080C; --bg2:#0D0F15; --bg3:#13161F;
-  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.14);
-  --text:#E8E6DF; --muted:rgba(232,230,223,0.45);
-  --accent:#4FD8A4; --accent2:#3EC4FF; --warm:#F4A942;
-  --card:rgba(255,255,255,0.04); --r:16px; --rs:10px;
+  --bg:#07080C;
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.16);
+  --text:#E8E6DF;
+  --muted:rgba(232,230,223,0.45);
+  --muted2:rgba(232,230,223,0.25);
+  --accent:#4FD8A4;
+  --accent-glow:rgba(79,216,164,0.15);
+  --blue:#3EC4FF;
+  --warm:#F4A942;
+  --warm-glow:rgba(244,169,66,0.12);
+  --card:rgba(255,255,255,0.038);
+  --card2:rgba(255,255,255,0.055);
+  --r:20px;
+  --rs:12px;
 }
-html,body{width:100%;height:100%;background:var(--bg);color:var(--text);
-  font-family:'DM Sans',sans-serif;font-weight:300;overflow:hidden;user-select:none}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");opacity:.5}
-body::after{content:'';position:fixed;top:-180px;left:-180px;width:520px;height:520px;
-  background:radial-gradient(circle,rgba(79,216,164,0.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+html,body{
+  width:100%;height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow:hidden;
+  user-select:none;
+}
 
-.layout{position:relative;z-index:1;width:100vw;height:100vh;
+/* ambient glows */
+body::before{
+  content:'';position:fixed;
+  top:-300px;left:-300px;
+  width:800px;height:800px;
+  background:radial-gradient(circle,rgba(79,216,164,0.055) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;
+  bottom:-200px;right:-200px;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(62,196,255,0.04) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+}
+
+/* noise */
+.noise{
+  position:fixed;inset:0;pointer-events:none;z-index:999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.45;
+}
+
+/* MAIN GRID — 5 columns, 4 rows */
+.grid{
+  position:relative;z-index:1;
+  width:100vw;height:100vh;
   display:grid;
-  grid-template-columns:300px 1fr 290px;
-  grid-template-rows:56px 1fr 120px;
-  gap:12px;padding:16px}
+  grid-template-columns: 2fr 1.6fr 1.6fr 1.6fr 2fr;
+  grid-template-rows: 72px 1fr 1fr 90px;
+  gap:14px;
+  padding:18px;
+}
 
 /* CARD */
-.card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r);
-  padding:18px 20px;position:relative;overflow:hidden;transition:border-color .3s;
-  animation:fadeUp .55s ease both}
-.card:hover{border-color:var(--border2)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card{
+  background:var(--card);
+  border:0.5px solid var(--border);
+  border-radius:var(--r);
+  padding:22px 26px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .3s;
+  animation:fadeUp .6s ease both;
+}
+.card:hover{border-color:var(--border2);}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.lbl{
+  font-family:'DM Mono',monospace;
+  font-size:10px;font-weight:300;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;
+}
+.lbl-sm{
+  font-family:'DM Mono',monospace;
+  font-size:9px;font-weight:300;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted2);margin-bottom:8px;
+}
 
-/* LABEL */
-.lbl{font-family:'DM Mono',monospace;font-size:9px;font-weight:300;
-  letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+/* ══════════════════════════════════
+   ROW 1 — HEADER (full width)
+══════════════════════════════════ */
+.hdr{
+  grid-column:1/-1;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  animation-delay:.02s;
+}
+.hdr-l{display:flex;align-items:center;gap:16px;}
+.pulse-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 14px var(--accent);
+  animation:pdot 2.5s ease-in-out infinite;
+  flex-shrink:0;
+}
+@keyframes pdot{
+  0%,100%{opacity:1;box-shadow:0 0 14px var(--accent)}
+  50%{opacity:.5;box-shadow:0 0 4px var(--accent)}
+}
+.greet{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:.01em;}
+.greet em{color:var(--accent);font-style:normal;}
+.loc{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em;margin-top:2px;}
+.hdr-mid{display:flex;align-items:center;gap:10px;}
+/* scrolling ticker */
+.ticker-wrap{width:420px;overflow:hidden;position:relative;}
+.ticker-wrap::before,.ticker-wrap::after{
+  content:'';position:absolute;top:0;width:40px;height:100%;z-index:2;
+}
+.ticker-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
+.ticker-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent);}
+.ticker{
+  display:flex;gap:60px;white-space:nowrap;
+  animation:tick 35s linear infinite;
+}
+.ticker:hover{animation-play-state:paused;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-item{
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:.06em;color:var(--muted);
+  display:flex;align-items:center;gap:10px;
+}
+.tick-item::before{content:'//';color:var(--accent);opacity:.5;}
+.hdr-r{display:flex;align-items:center;gap:16px;}
+.net-badge{
+  display:flex;align-items:center;gap:6px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.1em;color:var(--muted);
+  background:rgba(79,216,164,.07);
+  border:0.5px solid rgba(79,216,164,.2);
+  border-radius:20px;padding:5px 14px;
+}
+.net-d{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+.hdr-date{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.07em;}
 
-/* HEADER */
-.hdr{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
-.hdr-l{display:flex;align-items:center;gap:12px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);
-  box-shadow:0 0 10px var(--accent);animation:pdot 2.5s ease-in-out infinite}
-@keyframes pdot{0%,100%{opacity:1;box-shadow:0 0 10px var(--accent)}50%{opacity:.5;box-shadow:0 0 3px var(--accent)}}
-.greet{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em}
-.greet em{color:var(--accent);font-style:normal}
-.loc{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em}
-.hdr-r{display:flex;align-items:center;gap:14px}
-.hdr-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
-.net{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:9px;
-  letter-spacing:.1em;color:var(--muted);background:rgba(255,255,255,.04);
-  border:0.5px solid var(--border);border-radius:20px;padding:3px 10px}
-.net-d{width:5px;height:5px;border-radius:50%;background:var(--accent)}
-
-/* CLOCK */
-#clock-card{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center}
-#clock-card::before{content:'';position:absolute;bottom:-50px;right:-50px;width:180px;height:180px;
-  border-radius:50%;background:radial-gradient(circle,rgba(79,216,164,0.09) 0%,transparent 70%);pointer-events:none}
-#t-hm{font-family:'Syne',sans-serif;font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em}
-.t-colon{color:var(--accent);animation:blink 1s step-end infinite}
+/* ══════════════════════════════════
+   COL 1 — CLOCK (rows 2-3)
+══════════════════════════════════ */
+#clock-card{
+  grid-column:1;grid-row:2/4;
+  display:flex;flex-direction:column;justify-content:center;
+  animation-delay:.06s;
+}
+#clock-card::before{
+  content:'';position:absolute;
+  bottom:-80px;right:-80px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);
+  pointer-events:none;
+}
+.clk-time{
+  font-family:'Syne',sans-serif;
+  font-size:110px;font-weight:800;
+  line-height:.95;letter-spacing:-.04em;
+  color:var(--text);
+}
+.clk-colon{color:var(--accent);animation:blink 1s step-end infinite;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-#t-sec{font-size:30px;color:var(--accent)}
-.clk-div{width:28px;height:1px;background:var(--border2);margin:12px 0}
-#t-day{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
-#t-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;margin-top:3px}
+.clk-sec{font-size:52px;color:var(--accent);}
+.clk-div{width:40px;height:1.5px;background:var(--border2);margin:20px 0;}
+.clk-day{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;}
+.clk-date{
+  font-family:'DM Mono',monospace;font-size:13px;
+  color:var(--muted);letter-spacing:.1em;margin-top:6px;
+}
+.clk-week{
+  margin-top:20px;display:flex;gap:6px;
+}
+.clk-week-day{
+  font-family:'DM Mono',monospace;font-size:10px;
+  width:34px;height:34px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);background:rgba(255,255,255,.04);
+  border:0.5px solid var(--border);letter-spacing:.04em;
+}
+.clk-week-day.today{
+  color:var(--accent);background:rgba(79,216,164,.1);
+  border-color:rgba(79,216,164,.3);font-weight:400;
+}
 
-/* WEATHER */
-#wx-area{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:10px}
-#wx-main{flex:1;display:flex;gap:22px;align-items:center}
-#wx-main::after{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;
-  border-radius:50%;background:radial-gradient(circle,rgba(62,196,255,0.07) 0%,transparent 70%);pointer-events:none}
-#wx-icon{font-size:68px;line-height:1;transition:transform .4s;filter:drop-shadow(0 0 16px rgba(62,196,255,.25))}
-#wx-icon:hover{transform:scale(1.1) rotate(-6deg)}
-#wx-temp{font-family:'Syne',sans-serif;font-size:58px;font-weight:800;line-height:1;letter-spacing:-.03em}
-#wx-temp sup{font-size:24px;color:var(--muted);vertical-align:super}
-#wx-desc{font-size:15px;color:var(--muted);margin-top:3px}
-#wx-feels{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.06em;margin-top:5px}
-.wx-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pill{background:var(--card);border:0.5px solid var(--border);border-radius:var(--rs);padding:12px 14px;text-align:center}
-.pill-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-.pill-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:700}
-.pill-unit{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted)}
+/* ══════════════════════════════════
+   COL 2 — WEATHER MAIN (row 2)
+══════════════════════════════════ */
+#wx-main{
+  grid-column:2;grid-row:2;
+  display:flex;flex-direction:column;justify-content:center;
+  animation-delay:.09s;
+}
+#wx-main::after{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(62,196,255,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.wx-icon{font-size:80px;line-height:1;margin-bottom:10px;
+  filter:drop-shadow(0 0 20px rgba(62,196,255,.3));
+  display:inline-block;transition:transform .4s;}
+.wx-icon:hover{transform:scale(1.12) rotate(-8deg);}
+.wx-temp{
+  font-family:'Syne',sans-serif;font-size:72px;font-weight:800;
+  line-height:1;letter-spacing:-.03em;
+}
+.wx-temp sup{font-size:30px;color:var(--muted);vertical-align:super;}
+.wx-desc{font-size:18px;color:var(--muted);margin-top:6px;}
+.wx-feels{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--muted);letter-spacing:.08em;margin-top:8px;
+}
 
-/* RIGHT */
-#right{grid-column:3;grid-row:2;display:flex;flex-direction:column;gap:10px}
-#prayer-card{flex:1}
-.p-row{display:flex;justify-content:space-between;align-items:center;
-  padding:7px 9px;border-radius:8px;transition:background .2s}
-.p-row.now{background:rgba(79,216,164,.1);border:0.5px solid rgba(79,216,164,.22)}
-.p-name{font-size:12px;display:flex;align-items:center;gap:6px}
-.p-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);
-  box-shadow:0 0 6px var(--accent);display:none}
-.p-row.now .p-dot{display:block}
-.p-row.now .p-name{color:var(--accent)}
-.p-time{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
-.p-row.now .p-time{color:var(--accent)}
-.p-countdown{font-family:'DM Mono',monospace;font-size:9px;color:var(--accent);
-  letter-spacing:.06em;margin-top:8px;background:rgba(79,216,164,.08);
-  border-radius:6px;padding:5px 8px;text-align:center}
-#dl-card{flex:0 0 auto}
-#dl-bar-wrap{height:5px;background:rgba(255,255,255,.08);border-radius:3px;
-  margin:10px 0 6px;position:relative;overflow:visible}
-#dl-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--warm),#FFE066);
-  transition:width 1s;position:relative}
-#dl-sun{position:absolute;right:-7px;top:-6px;font-size:14px}
-.dl-times{display:flex;justify-content:space-between;
-  font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)}
-#dl-total{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-top:5px}
-#dl-total span{color:var(--warm)}
+/* ══════════════════════════════════
+   COL 2 — WEATHER STATS (row 3)
+══════════════════════════════════ */
+#wx-stats{
+  grid-column:2;grid-row:3;
+  display:flex;flex-direction:column;gap:10px;
+  animation-delay:.12s;
+}
+.stat-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:0.5px solid var(--border);
+}
+.stat-row:last-child{border-bottom:none;}
+.stat-name{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--muted);}
+.stat-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;}
+.stat-unit{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-left:4px;}
 
-/* BOTTOM */
-#bot{grid-column:1/-1;display:grid;grid-template-columns:1fr 260px 210px;gap:10px}
+/* ══════════════════════════════════
+   COL 3 — PRAYER TIMES (rows 2-3)
+══════════════════════════════════ */
+#prayer-card{
+  grid-column:3;grid-row:2/4;
+  display:flex;flex-direction:column;
+  animation-delay:.12s;
+}
+#prayer-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(79,216,164,.04) 0%,transparent 50%);
+  pointer-events:none;
+}
+.p-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;}
+.p-hijri{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.06em;}
+.p-list{flex:1;display:flex;flex-direction:column;gap:8px;}
+.p-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;border-radius:12px;
+  border:0.5px solid transparent;
+  transition:all .3s;
+}
+.p-row.past{opacity:.4;}
+.p-row.now{
+  background:rgba(79,216,164,.1);
+  border-color:rgba(79,216,164,.25);
+}
+.p-row.next-up{
+  background:rgba(79,216,164,.04);
+  border-color:rgba(79,216,164,.1);
+}
+.p-name-wrap{display:flex;align-items:center;gap:10px;}
+.p-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 8px var(--accent);
+  display:none;
+}
+.p-row.now .p-dot{display:block;}
+.p-name{font-size:16px;font-weight:300;}
+.p-row.now .p-name{color:var(--accent);}
+.p-time{font-family:'DM Mono',monospace;font-size:15px;color:var(--muted);}
+.p-row.now .p-time{color:var(--accent);}
+.p-badge{
+  font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.1em;
+  padding:3px 8px;border-radius:6px;
+  background:rgba(79,216,164,.15);color:var(--accent);
+  display:none;
+}
+.p-row.now .p-badge{display:block;}
+.p-countdown{
+  margin-top:14px;
+  background:rgba(79,216,164,.07);
+  border:0.5px solid rgba(79,216,164,.18);
+  border-radius:12px;padding:12px 16px;
+  text-align:center;
+}
+.p-countdown-label{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.12em;color:var(--muted);margin-bottom:4px;
+}
+.p-countdown-time{
+  font-family:'Syne',sans-serif;font-size:28px;
+  font-weight:700;color:var(--accent);
+}
 
-/* DUA */
-#dua-card::before{content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(79,216,164,.05) 0%,transparent 60%);pointer-events:none}
-.dua-arabic{font-size:18px;line-height:1.8;color:var(--text);
-  text-align:right;direction:rtl;margin-bottom:7px;font-weight:300;letter-spacing:.02em}
-.dua-translit{font-family:'DM Mono',monospace;font-size:9px;color:var(--accent);
-  letter-spacing:.04em;margin-bottom:4px;font-style:italic;opacity:.8}
-.dua-meaning{font-size:11px;color:var(--muted);line-height:1.5;font-style:italic}
-.dua-source{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);
-  letter-spacing:.08em;margin-top:6px;opacity:.65}
-.dua-nav{display:flex;gap:6px;margin-top:8px}
-.dua-btn{background:rgba(79,216,164,.1);border:0.5px solid rgba(79,216,164,.25);
-  color:var(--accent);border-radius:6px;padding:4px 10px;
-  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;cursor:pointer;transition:background .2s}
-.dua-btn:hover{background:rgba(79,216,164,.2)}
+/* ══════════════════════════════════
+   COL 4 — FORECAST (row 2)
+══════════════════════════════════ */
+#fc-card{grid-column:4;grid-row:2;animation-delay:.15s;}
+.fc-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;border-bottom:0.5px solid var(--border);
+}
+.fc-row:last-child{border-bottom:none;}
+.fc-day{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);width:38px;}
+.fc-icon{font-size:22px;}
+.fc-bar-wrap{flex:1;margin:0 10px;height:4px;background:rgba(255,255,255,.08);border-radius:2px;}
+.fc-bar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--warm));}
+.fc-range{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;
+  display:flex;gap:6px;min-width:70px;justify-content:flex-end;}
+.fc-hi{color:var(--text);}
+.fc-lo{color:var(--muted);font-weight:300;font-size:13px;font-family:'DM Sans';}
 
-/* FORECAST */
-.fc-row{display:flex;justify-content:space-between;align-items:center;
-  padding:5px 0;border-bottom:0.5px solid var(--border)}
-.fc-row:last-child{border-bottom:none}
-.fc-day{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);width:34px}
-.fc-icon{font-size:16px}
-.fc-hi{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text)}
-.fc-lo{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:300;color:var(--muted)}
+/* ══════════════════════════════════
+   COL 4 — DAYLIGHT (row 3)
+══════════════════════════════════ */
+#dl-card{grid-column:4;grid-row:3;animation-delay:.18s;}
+#dl-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--warm-glow) 0%,transparent 60%);
+  pointer-events:none;
+}
+.dl-big{
+  font-family:'Syne',sans-serif;font-size:52px;
+  font-weight:800;line-height:1;margin-bottom:4px;
+}
+.dl-big span{color:var(--warm);}
+.dl-sub{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.08em;margin-bottom:16px;}
+.dl-bar-wrap{
+  height:8px;background:rgba(255,255,255,.08);
+  border-radius:4px;margin:14px 0 10px;position:relative;overflow:visible;
+}
+.dl-fill{
+  height:100%;border-radius:4px;
+  background:linear-gradient(90deg,#F4A942,#FFE066);
+  transition:width 1.2s ease;position:relative;
+}
+.dl-sun{position:absolute;right:-10px;top:-8px;font-size:20px;}
+.dl-times{
+  display:flex;justify-content:space-between;
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);
+}
+.dl-phase{
+  margin-top:12px;font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.1em;color:var(--muted);text-align:center;
+  background:var(--warm-glow);border-radius:8px;padding:6px;
+}
 
-/* QUOTE */
-#q-card{display:flex;flex-direction:column;justify-content:space-between}
-.q-mark{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;
-  color:var(--accent);line-height:.6;opacity:.35;margin-bottom:6px}
-#q-text{font-size:12px;font-style:italic;font-weight:300;color:var(--text);
-  line-height:1.6;flex:1;display:flex;align-items:center}
-#q-author{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);
-  letter-spacing:.05em;margin-top:6px}
+/* ══════════════════════════════════
+   COL 5 — DU'A (rows 2-3)
+══════════════════════════════════ */
+#dua-card{
+  grid-column:5;grid-row:2/4;
+  display:flex;flex-direction:column;
+  animation-delay:.18s;
+}
+#dua-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(200deg,rgba(79,216,164,.06) 0%,transparent 55%);
+  pointer-events:none;
+}
+.dua-counter{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--muted);letter-spacing:.1em;margin-bottom:16px;
+}
+.dua-label-badge{
+  display:inline-block;font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:.12em;padding:4px 12px;border-radius:8px;
+  background:rgba(79,216,164,.1);color:var(--accent);
+  border:0.5px solid rgba(79,216,164,.25);margin-bottom:18px;
+}
+.dua-arabic{
+  font-size:22px;line-height:2;color:var(--text);
+  text-align:right;direction:rtl;
+  margin-bottom:16px;font-weight:300;letter-spacing:.03em;
+  flex:1;
+}
+.dua-divider{height:0.5px;background:var(--border2);margin:12px 0;}
+.dua-translit{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--accent);letter-spacing:.04em;
+  font-style:italic;opacity:.85;margin-bottom:10px;
+  line-height:1.6;
+}
+.dua-meaning{
+  font-size:14px;color:var(--muted);
+  line-height:1.65;font-style:italic;
+  margin-bottom:10px;
+}
+.dua-source{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--muted2);letter-spacing:.08em;
+}
+.dua-nav{display:flex;gap:8px;margin-top:16px;}
+.dua-btn{
+  flex:1;background:rgba(79,216,164,.08);
+  border:0.5px solid rgba(79,216,164,.22);
+  color:var(--accent);border-radius:10px;
+  padding:10px;font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.1em;
+  cursor:pointer;transition:all .2s;
+}
+.dua-btn:hover{background:rgba(79,216,164,.18);transform:translateY(-1px);}
 
-/* ERROR */
-#err{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+/* ══════════════════════════════════
+   ROW 4 — BOTTOM BAR
+══════════════════════════════════ */
+#bot{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:320px 1fr 1fr 1fr 220px;
+  gap:14px;
+  animation-delay:.22s;
+}
+
+/* quote */
+#q-card{padding:16px 22px;display:flex;align-items:center;gap:16px;}
+.q-mark{
+  font-family:'Syne',sans-serif;font-size:60px;font-weight:800;
+  color:var(--accent);line-height:.5;opacity:.3;flex-shrink:0;
+}
+.q-body{display:flex;flex-direction:column;gap:4px;}
+#q-text{font-size:13px;font-style:italic;font-weight:300;color:var(--text);line-height:1.55;}
+#q-auth{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.06em;}
+
+/* mini stats bottom */
+.mini-stat{padding:14px 18px;display:flex;flex-direction:column;justify-content:center;}
+.mini-stat-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.mini-stat-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;line-height:1;}
+.mini-stat-sub{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;}
+
+/* uptime */
+#uptime-card{padding:14px 18px;display:flex;flex-direction:column;justify-content:center;}
+.uptime-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;
+  color:var(--muted);margin-bottom:6px;}
+.uptime-val{font-family:'DM Mono',monospace;font-size:22px;font-weight:400;color:var(--accent);}
+.uptime-sub{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);margin-top:4px;letter-spacing:.06em;}
+
+/* ══════ UTILITY ══════ */
+#err{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
   background:rgba(244,107,107,.15);border:0.5px solid rgba(244,107,107,.4);
-  color:#F46B6B;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;
-  padding:8px 18px;border-radius:8px;display:none;z-index:9999}
+  color:#F46B6B;font-family:'DM Mono',monospace;font-size:12px;
+  letter-spacing:.06em;padding:10px 22px;border-radius:10px;
+  display:none;z-index:9999;
+}
 </style>
 </head>
 <body>
-<div class="layout">
+<div class="noise"></div>
+<div class="grid">
 
-  <!-- HEADER -->
-  <div class="card hdr" style="animation-delay:.02s">
+  <!-- ── HEADER ── -->
+  <div class="card hdr">
     <div class="hdr-l">
-      <div class="dot"></div>
+      <div class="pulse-dot"></div>
       <div>
         <div class="greet">As-salamu alaykum, <em>Saifur Rahman</em> 🌙</div>
-        <div class="loc">📍 Kokkola · Finland · 63.8°N</div>
+        <div class="loc">📍 Kokkola · Central Ostrobothnia · Finland · 63.8°N</div>
+      </div>
+    </div>
+    <div class="hdr-mid">
+      <div class="ticker-wrap">
+        <div class="ticker" id="ticker">
+          <span class="tick-item">Welcome home, Saifur</span>
+          <span class="tick-item">Kokkola live weather</span>
+          <span class="tick-item">Prayer times calculated for 63.8°N</span>
+          <span class="tick-item">Alhamdulillah for another beautiful day</span>
+          <span class="tick-item">Your Pi, your castle 🍓</span>
+          <span class="tick-item">Welcome home, Saifur</span>
+          <span class="tick-item">Kokkola live weather</span>
+          <span class="tick-item">Prayer times calculated for 63.8°N</span>
+          <span class="tick-item">Alhamdulillah for another beautiful day</span>
+          <span class="tick-item">Your Pi, your castle 🍓</span>
+        </div>
       </div>
     </div>
     <div class="hdr-r">
-      <div class="net"><div class="net-d"></div>ONLINE</div>
+      <div class="net-badge"><div class="net-d"></div>ONLINE</div>
       <div class="hdr-date" id="hdr-date">—</div>
     </div>
   </div>
 
-  <!-- CLOCK -->
-  <div class="card" id="clock-card" style="animation-delay:.08s">
-    <div class="lbl">Local time</div>
-    <div id="t-hm">—</div>
+  <!-- ── CLOCK ── -->
+  <div class="card" id="clock-card">
+    <div class="lbl">Local time — Helsinki</div>
+    <div class="clk-time" id="clk-time">—</div>
     <div class="clk-div"></div>
-    <div id="t-day"></div>
-    <div id="t-date"></div>
+    <div class="clk-day" id="clk-day">—</div>
+    <div class="clk-date" id="clk-date">—</div>
+    <div class="clk-week" id="clk-week"></div>
   </div>
 
-  <!-- WEATHER -->
-  <div id="wx-area" style="grid-column:2;grid-row:2">
-    <div class="card" id="wx-main" style="flex:1;animation-delay:.11s">
-      <div id="wx-icon">⏳</div>
-      <div style="flex:1">
-        <div class="lbl">Kokkola · Live weather</div>
-        <div id="wx-temp">—<sup>°C</sup></div>
-        <div id="wx-desc" style="font-size:15px;color:var(--muted);margin-top:3px">Loading…</div>
-        <div id="wx-feels" style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.06em;margin-top:5px">FEELS LIKE —</div>
-      </div>
-    </div>
-    <div class="wx-pills">
-      <div class="pill" style="animation-delay:.15s"><div class="pill-lbl">Humidity</div><div class="pill-val" id="wx-hum">—</div><div class="pill-unit">%</div></div>
-      <div class="pill" style="animation-delay:.17s"><div class="pill-lbl">Wind</div><div class="pill-val" id="wx-wind">—</div><div class="pill-unit">m/s</div></div>
-      <div class="pill" style="animation-delay:.19s"><div class="pill-lbl">Pressure</div><div class="pill-val" id="wx-press">—</div><div class="pill-unit">hPa</div></div>
-    </div>
+  <!-- ── WEATHER MAIN ── -->
+  <div class="card" id="wx-main">
+    <div class="lbl">Kokkola · Live weather</div>
+    <div class="wx-icon" id="wx-icon">⏳</div>
+    <div class="wx-temp" id="wx-temp">—<sup>°C</sup></div>
+    <div class="wx-desc" id="wx-desc">Loading…</div>
+    <div class="wx-feels" id="wx-feels">FEELS LIKE —</div>
   </div>
 
-  <!-- RIGHT -->
-  <div id="right" style="grid-column:3;grid-row:2">
-    <div class="card" id="prayer-card" style="flex:1;animation-delay:.13s">
-      <div class="lbl">Prayer times · Kokkola</div>
-      <div id="p-list"><div style="color:var(--muted);font-size:11px">Loading…</div></div>
-      <div class="p-countdown" id="p-next">⏳ Fetching times…</div>
-    </div>
-    <div class="card" id="dl-card" style="animation-delay:.16s">
-      <div class="lbl">Daylight today</div>
-      <div id="dl-total">— <span>hours</span></div>
-      <div id="dl-bar-wrap"><div id="dl-fill" style="width:0%"><span id="dl-sun">☀️</span></div></div>
-      <div class="dl-times"><span id="dl-rise">🌅 —</span><span id="dl-set">🌇 —</span></div>
-    </div>
-  </div>
-
-  <!-- BOTTOM -->
-  <div id="bot" style="grid-column:1/-1">
-
-    <div class="card" id="dua-card" style="animation-delay:.20s">
-      <div class="lbl" id="dua-lbl">Daily Du'a</div>
-      <div class="dua-arabic" id="dua-arabic"></div>
-      <div class="dua-translit" id="dua-translit"></div>
-      <div class="dua-meaning" id="dua-meaning"></div>
-      <div class="dua-source" id="dua-source"></div>
-      <div class="dua-nav">
-        <button class="dua-btn" onclick="prevDua()">← PREV</button>
-        <button class="dua-btn" onclick="nextDua()">NEXT →</button>
-      </div>
-    </div>
-
-    <div class="card" style="animation-delay:.22s">
-      <div class="lbl">5-day forecast · Kokkola</div>
-      <div id="fc-list"><div style="color:var(--muted);font-size:11px">Loading…</div></div>
-    </div>
-
-    <div class="card" id="q-card" style="animation-delay:.24s">
+  <!-- ── PRAYER TIMES ── -->
+  <div class="card" id="prayer-card">
+    <div class="p-header">
       <div>
-        <div class="q-mark">"</div>
-        <div id="q-text">Loading…</div>
+        <div class="lbl" style="margin-bottom:4px">Prayer times · Kokkola</div>
+        <div class="p-hijri" id="hijri">—</div>
       </div>
-      <div id="q-author"></div>
+    </div>
+    <div class="p-list" id="p-list">
+      <div style="color:var(--muted);font-size:14px">Loading…</div>
+    </div>
+    <div class="p-countdown">
+      <div class="p-countdown-label">NEXT PRAYER IN</div>
+      <div class="p-countdown-time" id="p-countdown">—</div>
+    </div>
+  </div>
+
+  <!-- ── 5-DAY FORECAST ── -->
+  <div class="card" id="fc-card">
+    <div class="lbl">5-day forecast · Kokkola</div>
+    <div id="fc-list"><div style="color:var(--muted);font-size:13px">Loading…</div></div>
+  </div>
+
+  <!-- ── WEATHER STATS ── -->
+  <div class="card" id="wx-stats">
+    <div class="lbl">Conditions</div>
+    <div class="stat-row">
+      <span class="stat-name">HUMIDITY</span>
+      <span><span class="stat-val" id="wx-hum">—</span><span class="stat-unit">%</span></span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-name">WIND SPEED</span>
+      <span><span class="stat-val" id="wx-wind">—</span><span class="stat-unit">m/s</span></span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-name">PRESSURE</span>
+      <span><span class="stat-val" id="wx-press">—</span><span class="stat-unit">hPa</span></span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-name">VISIBILITY</span>
+      <span><span class="stat-val" id="wx-vis">—</span><span class="stat-unit">km</span></span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-name">UV INDEX</span>
+      <span><span class="stat-val" id="wx-uv">—</span></span>
+    </div>
+  </div>
+
+  <!-- ── DAYLIGHT ── -->
+  <div class="card" id="dl-card">
+    <div class="lbl">Daylight · Finland</div>
+    <div class="dl-big" id="dl-total">—<span>h</span></div>
+    <div class="dl-sub" id="dl-sub">daylight today</div>
+    <div class="dl-bar-wrap">
+      <div class="dl-fill" id="dl-fill" style="width:0%">
+        <span class="dl-sun">☀️</span>
+      </div>
+    </div>
+    <div class="dl-times">
+      <span id="dl-rise">🌅 —</span>
+      <span id="dl-set">🌇 —</span>
+    </div>
+    <div class="dl-phase" id="dl-phase">—</div>
+  </div>
+
+  <!-- ── DAILY DU'A ── -->
+  <div class="card" id="dua-card">
+    <div class="lbl">Daily Du'a &amp; Dhikr</div>
+    <div class="dua-label-badge" id="dua-label">—</div>
+    <div class="dua-arabic" id="dua-arabic">—</div>
+    <div class="dua-divider"></div>
+    <div class="dua-translit" id="dua-translit">—</div>
+    <div class="dua-meaning" id="dua-meaning">—</div>
+    <div class="dua-source" id="dua-source">—</div>
+    <div class="dua-nav">
+      <button class="dua-btn" onclick="prevDua()">← PREV</button>
+      <button class="dua-btn" onclick="nextDua()">NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── BOTTOM ROW ── -->
+  <div id="bot">
+
+    <!-- quote -->
+    <div class="card" id="q-card">
+      <div class="q-mark">"</div>
+      <div class="q-body">
+        <div id="q-text">Loading…</div>
+        <div id="q-auth">—</div>
+      </div>
+    </div>
+
+    <!-- UV/Wind/Cloud mini stats -->
+    <div class="card mini-stat">
+      <div class="mini-stat-lbl">Cloud cover</div>
+      <div class="mini-stat-val" id="wx-cloud">—<span style="font-size:16px;color:var(--muted)">%</span></div>
+      <div class="mini-stat-sub" id="wx-cloud-desc">—</div>
+    </div>
+
+    <div class="card mini-stat">
+      <div class="mini-stat-lbl">Precipitation</div>
+      <div class="mini-stat-val" id="wx-precip">—<span style="font-size:16px;color:var(--muted)">mm</span></div>
+      <div class="mini-stat-sub" id="wx-precip-sub">today</div>
+    </div>
+
+    <div class="card mini-stat">
+      <div class="mini-stat-lbl">Wind direction</div>
+      <div class="mini-stat-val" id="wx-wdir">—</div>
+      <div class="mini-stat-sub" id="wx-wdir-sub">—</div>
+    </div>
+
+    <!-- uptime -->
+    <div class="card" id="uptime-card">
+      <div class="uptime-lbl">DASHBOARD UPTIME</div>
+      <div class="uptime-val" id="uptime">00:00:00</div>
+      <div class="uptime-sub">🍓 RASPBERRY PI · KOKKOLA</div>
     </div>
 
   </div>
+
 </div>
 <div id="err"></div>
 
 <script>
-// ── CONFIG ──────────────────────────────────
+// ═══════════════════════════════════════
+//  CONSTANTS
+// ═══════════════════════════════════════
 const LAT = 63.8377, LON = 23.1333;
-
-// ── HELPERS ─────────────────────────────────
 const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WDAYS  = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
 
-function toMin(t) {
-  const clean = t.replace(/\s+\(.*\)/, '').trim();
-  const [h, m] = clean.split(':').map(Number);
-  return h * 60 + m;
-}
-function showErr(msg) {
-  const el = document.getElementById('err');
-  el.textContent = msg; el.style.display = 'block';
+// ═══════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════
+function toMin(t){ const [h,m]=t.replace(/\s*\(.*?\)/g,'').trim().split(':').map(Number); return h*60+m; }
+function showErr(msg){
+  const el=document.getElementById('err');
+  el.textContent=msg; el.style.display='block';
   clearTimeout(showErr._t);
-  showErr._t = setTimeout(() => el.style.display = 'none', 7000);
+  showErr._t=setTimeout(()=>el.style.display='none',8000);
+}
+function windDir(deg){
+  const dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+  return dirs[Math.round(deg/22.5)%16];
 }
 
-// ── CLOCK ────────────────────────────────────
-function tick() {
-  const n = new Date();
-  const hh = String(n.getHours()).padStart(2,'0');
-  const mm = String(n.getMinutes()).padStart(2,'0');
-  const ss = String(n.getSeconds()).padStart(2,'0');
-  document.getElementById('t-hm').innerHTML =
-    `${hh}<span class="t-colon" style="color:var(--accent)">:</span>${mm}<span style="font-size:30px;color:var(--accent)">:${ss}</span>`;
-  document.getElementById('t-day').textContent  = DAYS[n.getDay()];
-  document.getElementById('t-date').textContent =
-    `${MONTHS[n.getMonth()]} ${n.getDate()}, ${n.getFullYear()}`;
-  document.getElementById('hdr-date').textContent =
-    `${DAYS[n.getDay()].slice(0,3).toUpperCase()} ${String(n.getDate()).padStart(2,'0')} ${MONTHS[n.getMonth()].slice(0,3).toUpperCase()} ${n.getFullYear()}`;
+// ═══════════════════════════════════════
+//  CLOCK
+// ═══════════════════════════════════════
+function tick(){
+  const n=new Date();
+  const hh=String(n.getHours()).padStart(2,'0');
+  const mm=String(n.getMinutes()).padStart(2,'0');
+  const ss=String(n.getSeconds()).padStart(2,'0');
+
+  document.getElementById('clk-time').innerHTML=
+    `${hh}<span class="clk-colon">:</span>${mm}<span class="clk-sec">:${ss}</span>`;
+  document.getElementById('clk-day').textContent=DAYS[n.getDay()];
+  document.getElementById('clk-date').textContent=
+    `${MONTHS[n.getMonth()].toUpperCase()} ${n.getDate()}, ${n.getFullYear()}`;
+  document.getElementById('hdr-date').textContent=
+    `${WDAYS[n.getDay()]} ${String(n.getDate()).padStart(2,'0')} ${MONTHS[n.getMonth()].slice(0,3).toUpperCase()} ${n.getFullYear()}`;
+
+  // week strip
+  const today=n.getDay();
+  const wrap=document.getElementById('clk-week');
+  wrap.innerHTML=WDAYS.map((d,i)=>
+    `<div class="clk-week-day${i===today?' today':''}">${d}</div>`).join('');
+
+  // prayer countdown update
+  renderPrayerCountdown();
 }
 tick();
-setInterval(tick, 1000);
+setInterval(tick,1000);
 
-// ── WEATHER ──────────────────────────────────
-const WC = {
+// ═══════════════════════════════════════
+//  UPTIME
+// ═══════════════════════════════════════
+const startTime=Date.now();
+function updateUptime(){
+  const s=Math.floor((Date.now()-startTime)/1000);
+  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  document.getElementById('uptime').textContent=
+    `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+updateUptime();
+setInterval(updateUptime,1000);
+
+// ═══════════════════════════════════════
+//  WEATHER — Open-Meteo (free, no key)
+// ═══════════════════════════════════════
+const WC={
   0:['☀️','Clear sky'],1:['🌤️','Mainly clear'],2:['⛅','Partly cloudy'],
   3:['☁️','Overcast'],45:['🌫️','Foggy'],48:['🌫️','Icy fog'],
   51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌧️','Heavy drizzle'],
@@ -294,244 +718,273 @@ const WC = {
   71:['❄️','Slight snow'],73:['❄️','Snow'],75:['❄️','Heavy snow'],
   77:['🌨️','Snow grains'],80:['🌦️','Rain showers'],81:['🌧️','Showers'],
   82:['⛈️','Violent showers'],85:['🌨️','Snow showers'],86:['🌨️','Heavy snow showers'],
-  95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm + hail'],99:['⛈️','Thunderstorm + hail']
+  95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm+hail'],99:['⛈️','Thunderstorm+hail']
 };
 
-async function fetchWeather() {
-  const url = [
-    'https://api.open-meteo.com/v1/forecast',
-    '?latitude=' + LAT,
-    '&longitude=' + LON,
-    '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,surface_pressure,wind_speed_10m',
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset',
-    '&timezone=Europe%2FHelsinki',
-    '&forecast_days=6',
-    '&wind_speed_unit=ms'
-  ].join('');
+async function fetchWeather(){
+  const url='https://api.open-meteo.com/v1/forecast'
+    +'?latitude='+LAT+'&longitude='+LON
+    +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code'
+    +',surface_pressure,wind_speed_10m,wind_direction_10m,cloud_cover,visibility,uv_index,precipitation'
+    +'&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_sum,uv_index_max'
+    +'&timezone=Europe%2FHelsinki&forecast_days=6&wind_speed_unit=ms';
+  try{
+    const res=await fetch(url,{signal:AbortSignal.timeout(12000)});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const d=await res.json();
+    const c=d.current, dl=d.daily;
 
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(12000) });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const d = await res.json();
-    const c = d.current, dl = d.daily;
+    const [icon,desc]=WC[c.weather_code]||['🌡️','Unknown'];
+    document.getElementById('wx-icon').textContent=icon;
+    document.getElementById('wx-temp').innerHTML=Math.round(c.temperature_2m)+'<sup>°C</sup>';
+    document.getElementById('wx-desc').textContent=desc;
+    document.getElementById('wx-feels').textContent='FEELS LIKE '+Math.round(c.apparent_temperature)+'°C';
+    document.getElementById('wx-hum').textContent=c.relative_humidity_2m;
+    document.getElementById('wx-wind').textContent=(Math.round(c.wind_speed_10m*10)/10).toFixed(1);
+    document.getElementById('wx-press').textContent=Math.round(c.surface_pressure);
+    document.getElementById('wx-vis').textContent=c.visibility!=null?Math.round(c.visibility/1000):'—';
+    document.getElementById('wx-uv').textContent=c.uv_index!=null?Math.round(c.uv_index*10)/10:'—';
+    document.getElementById('wx-cloud').textContent=c.cloud_cover!=null?c.cloud_cover:'—';
+    const cloudDesc=c.cloud_cover<20?'Clear':c.cloud_cover<50?'Partly cloudy':c.cloud_cover<80?'Mostly cloudy':'Overcast';
+    document.getElementById('wx-cloud-desc').textContent=cloudDesc;
+    document.getElementById('wx-precip').textContent=c.precipitation!=null?c.precipitation.toFixed(1):'0.0';
+    document.getElementById('wx-wdir').textContent=c.wind_direction_10m!=null?windDir(c.wind_direction_10m):'—';
+    document.getElementById('wx-wdir-sub').textContent=c.wind_direction_10m!=null?c.wind_direction_10m+'°':'';
 
-    const [icon, desc] = WC[c.weather_code] || ['🌡️', 'Unknown'];
-    document.getElementById('wx-icon').textContent    = icon;
-    document.getElementById('wx-temp').innerHTML      = Math.round(c.temperature_2m) + '<sup>°C</sup>';
-    document.getElementById('wx-desc').textContent    = desc;
-    document.getElementById('wx-feels').textContent   = 'FEELS LIKE ' + Math.round(c.apparent_temperature) + '°C';
-    document.getElementById('wx-hum').textContent     = c.relative_humidity_2m;
-    document.getElementById('wx-wind').textContent    = (Math.round(c.wind_speed_10m * 10) / 10).toFixed(1);
-    document.getElementById('wx-press').textContent   = Math.round(c.surface_pressure);
+    // daylight
+    const rise=dl.sunrise[0].slice(11,16);
+    const setT=dl.sunset[0].slice(11,16);
+    document.getElementById('dl-rise').textContent='🌅 '+rise;
+    document.getElementById('dl-set').textContent='🌇 '+setT;
+    const rMin=toMin(rise), sMin=toMin(setT);
+    const nowM=new Date().getHours()*60+new Date().getMinutes();
+    const span=sMin-rMin;
+    const pct=span>0?Math.max(0,Math.min(100,(nowM-rMin)/span*100)):0;
+    document.getElementById('dl-fill').style.width=pct.toFixed(1)+'%';
+    const dh=Math.floor(span/60), dm=span%60;
+    document.getElementById('dl-total').innerHTML=dh+'<span>h</span> '+dm+'<span style="font-size:28px;color:var(--warm)">m</span>';
+    // sun phase
+    let phase='☀️ Daytime';
+    if(nowM<rMin) phase='🌙 Before sunrise';
+    else if(nowM>sMin) phase='🌙 After sunset';
+    else if(nowM<rMin+60) phase='🌅 Golden hour · Morning';
+    else if(nowM>sMin-60) phase='🌇 Golden hour · Evening';
+    document.getElementById('dl-phase').textContent=phase;
 
-    // Daylight bar
-    const rise = dl.sunrise[0].slice(11, 16);
-    const setT  = dl.sunset[0].slice(11, 16);
-    document.getElementById('dl-rise').textContent = '🌅 ' + rise;
-    document.getElementById('dl-set').textContent  = '🌇 ' + setT;
-    const rMin = toMin(rise), sMin = toMin(setT);
-    const nowM = new Date().getHours() * 60 + new Date().getMinutes();
-    const span = sMin - rMin;
-    const pct  = span > 0 ? Math.max(0, Math.min(100, (nowM - rMin) / span * 100)) : 0;
-    document.getElementById('dl-fill').style.width = pct.toFixed(1) + '%';
-    const dh = Math.floor(span / 60), dm = span % 60;
-    document.getElementById('dl-total').innerHTML = dh + 'h ' + dm + 'm <span>daylight</span>';
-
-    // 5-day forecast (skip index 0 = today)
-    const fcEl = document.getElementById('fc-list');
-    fcEl.innerHTML = '';
-    for (let i = 1; i <= 5; i++) {
-      const date = new Date(dl.time[i] + 'T12:00:00');
-      const [fi] = WC[dl.weather_code[i]] || ['🌡️'];
-      fcEl.innerHTML += `<div class="fc-row">
-        <span class="fc-day">${DAYS[date.getDay()].slice(0,3).toUpperCase()}</span>
+    // 5-day forecast
+    const fcEl=document.getElementById('fc-list');
+    const tMin=dl.temperature_2m_min, tMax=dl.temperature_2m_max;
+    const absMin=Math.min(...tMin.slice(1,6)), absMax=Math.max(...tMax.slice(1,6));
+    fcEl.innerHTML='';
+    for(let i=1;i<=5;i++){
+      const date=new Date(dl.time[i]+'T12:00:00');
+      const [fi]=WC[dl.weather_code[i]]||['🌡️'];
+      const barW=absMax>absMin?(tMax[i]-absMin)/(absMax-absMin)*100:50;
+      fcEl.innerHTML+=`<div class="fc-row">
+        <span class="fc-day">${WDAYS[date.getDay()]}</span>
         <span class="fc-icon">${fi}</span>
-        <span class="fc-hi">${Math.round(dl.temperature_2m_max[i])}°</span>
-        <span class="fc-lo">${Math.round(dl.temperature_2m_min[i])}°</span>
-      </div>`;
+        <div class="fc-bar-wrap"><div class="fc-bar" style="width:${barW.toFixed(0)}%"></div></div>
+        <span class="fc-range">
+          <span class="fc-hi">${Math.round(tMax[i])}°</span>
+          <span class="fc-lo">${Math.round(tMin[i])}°</span>
+        </span></div>`;
     }
-  } catch(e) {
+  }catch(e){
     showErr('⚠  Weather unavailable — check internet connection');
-    document.getElementById('wx-desc').textContent = 'Could not load weather data';
-    console.error('Weather:', e);
+    document.getElementById('wx-desc').textContent='Could not load weather';
+    console.error('Weather:',e);
   }
 }
 fetchWeather();
-setInterval(fetchWeather, 10 * 60 * 1000);
+setInterval(fetchWeather,10*60*1000);
 
-// ── PRAYER TIMES ──────────────────────────────
-let pData = [];
+// ═══════════════════════════════════════
+//  HIJRI DATE
+// ═══════════════════════════════════════
+function getHijri(){
+  try{
+    const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{
+      day:'numeric',month:'long',year:'numeric'
+    });
+    return f.format(new Date());
+  }catch(e){ return ''; }
+}
+document.getElementById('hijri').textContent=getHijri();
 
-async function fetchPrayer() {
-  // Use Unix timestamp — avoids all date format ambiguity
-  const ts = Math.floor(Date.now() / 1000);
-  // Method 3 = Muslim World League (good for Finland latitude)
-  const url = `https://api.aladhan.com/v1/timings/${ts}?latitude=${LAT}&longitude=${LON}&method=3&school=1&latitudeAdjustmentMethod=3`;
+// ═══════════════════════════════════════
+//  PRAYER TIMES — Aladhan API
+// ═══════════════════════════════════════
+let pData=[];
 
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(12000) });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
-    if (json.code !== 200) throw new Error('Aladhan code ' + json.code);
-
-    const t = json.data.timings;
-    // Strip timezone suffix like "(EET)" or "(EEST)"
-    const clean = s => s.replace(/\s*\(.*?\)/g, '').trim();
-
-    pData = [
-      { name: 'Fajr',    time: clean(t.Fajr)    },
-      { name: 'Dhuhr',   time: clean(t.Dhuhr)   },
-      { name: 'Asr',     time: clean(t.Asr)      },
-      { name: 'Maghrib', time: clean(t.Maghrib)  },
-      { name: 'Isha',    time: clean(t.Isha)     },
-    ].map(p => ({ ...p, min: toMin(p.time) }));
-
+async function fetchPrayer(){
+  const ts=Math.floor(Date.now()/1000);
+  const url=`https://api.aladhan.com/v1/timings/${ts}?latitude=${LAT}&longitude=${LON}&method=3&school=1&latitudeAdjustmentMethod=3`;
+  try{
+    const res=await fetch(url,{signal:AbortSignal.timeout(12000)});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const json=await res.json();
+    if(json.code!==200) throw new Error('code '+json.code);
+    const t=json.data.timings;
+    const clean=s=>s.replace(/\s*\(.*?\)/g,'').trim();
+    pData=[
+      {name:'Fajr',   time:clean(t.Fajr)},
+      {name:'Dhuhr',  time:clean(t.Dhuhr)},
+      {name:'Asr',    time:clean(t.Asr)},
+      {name:'Maghrib',time:clean(t.Maghrib)},
+      {name:'Isha',   time:clean(t.Isha)},
+    ].map(p=>({...p,min:toMin(p.time)}));
     renderPrayer();
-  } catch(e) {
+  }catch(e){
     showErr('⚠  Prayer times unavailable — check internet connection');
-    document.getElementById('p-list').innerHTML =
-      '<div style="color:var(--muted);font-size:11px;margin-top:4px">Could not load prayer times</div>';
-    console.error('Prayer:', e);
+    document.getElementById('p-list').innerHTML='<div style="color:var(--muted);font-size:13px">Could not load prayer times</div>';
+    console.error('Prayer:',e);
   }
 }
 
-function renderPrayer() {
-  if (!pData.length) return;
-  const nowM = new Date().getHours() * 60 + new Date().getMinutes();
-  const next = pData.find(p => p.min > nowM) || pData[0];
-  let diff = next.min - nowM;
-  if (diff < 0) diff += 1440;
+function renderPrayer(){
+  if(!pData.length) return;
+  const nowM=new Date().getHours()*60+new Date().getMinutes();
+  const passedIdx=pData.reduce((acc,p,i)=>p.min<=nowM?i:acc,-1);
+  const nextIdx=passedIdx+1<pData.length?passedIdx+1:0;
+  const next=pData[nextIdx];
 
-  document.getElementById('p-list').innerHTML = pData.map(p => {
-    const active = p.name === next.name;
-    return `<div class="p-row${active ? ' now' : ''}">
-      <span class="p-name"><span class="p-dot"></span>${p.name}</span>
+  document.getElementById('p-list').innerHTML=pData.map((p,i)=>{
+    const isPast=i<=passedIdx;
+    const isNow=i===nextIdx-1 && passedIdx>=0;  // just passed = current window
+    const isNext=i===nextIdx;
+    return `<div class="p-row${isPast&&!isNext?' past':''}${isNext?' next-up':''}">
+      <span class="p-name-wrap">
+        <span class="p-dot"></span>
+        <span class="p-name">${p.name}</span>
+      </span>
       <span class="p-time">${p.time}</span>
+      ${isNext?'<span class="p-badge">NEXT</span>':''}
     </div>`;
   }).join('');
+}
 
-  const h = Math.floor(diff / 60), m = diff % 60;
-  document.getElementById('p-next').textContent =
-    `⏳ ${next.name} in ${h > 0 ? h + 'h ' : ''}${m}m`;
+function renderPrayerCountdown(){
+  if(!pData.length) return;
+  const nowM=new Date().getHours()*60+new Date().getMinutes();
+  const next=pData.find(p=>p.min>nowM)||pData[0];
+  let diff=next.min-nowM;
+  if(diff<0) diff+=1440;
+  const h=Math.floor(diff/60),m=diff%60;
+  document.getElementById('p-countdown').textContent=
+    (h>0?h+'h ':'')+m+'m · '+next.name;
 }
 
 fetchPrayer();
-setInterval(renderPrayer, 60 * 1000);
-setInterval(fetchPrayer,  60 * 60 * 1000);
+setInterval(renderPrayer,60*1000);
+setInterval(fetchPrayer,60*60*1000);
 
-// ── DAILY DU'A ────────────────────────────────
-const duas = [
-  {
-    label:   "Morning Du'a",
-    arabic:  'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ',
-    translit:"Allahumma inni a'udhu bika minal-hammi wal-hazan, wa a'udhu bika minal-'ajzi wal-kasal",
-    meaning: 'O Allah, I seek refuge in You from worry and grief, and I seek refuge in You from incapacity and laziness.',
-    source:  'Sahih Al-Bukhari 6369'
-  },
-  {
-    label:   'Du\'a for Protection',
-    arabic:  'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
-    translit:"Bismillahilladhi la yadurru ma'a ismihi shay'un fil-ardi wala fis-sama', wa huwa as-Sami'ul-'Alim",
-    meaning: 'In the name of Allah, with Whose name nothing can harm, in the earth or in the heavens, and He is the All-Hearing, All-Knowing.',
-    source:  'Abu Dawud 5088 · Recite 3×'
-  },
-  {
-    label:   "Du'a for Knowledge",
-    arabic:  'رَبِّ زِدْنِي عِلْمًا',
-    translit:"Rabbi zidni 'ilma",
-    meaning: 'My Lord, increase me in knowledge.',
-    source:  'Surah Ta-Ha 20:114'
-  },
-  {
-    label:   "Du'a for Deen & Dunya",
-    arabic:  'اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي إِلَيْهَا مَعَادِي',
-    translit:"Allahumma aslih li dini alladhi huwa 'ismatu amri, wa aslih li dunyaya allati fiha ma'ashi, wa aslih li akhirati allati ilayha ma'adi",
-    meaning: 'O Allah, make good my religion which is the safeguard of my affair; make good my worldly life; and make good my Hereafter where I return.',
-    source:  'Sahih Muslim 2720'
-  },
-  {
-    label:   'Most Comprehensive Du\'a',
-    arabic:  'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
-    translit:"Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhab an-nar",
-    meaning: 'Our Lord, grant us good in this world and good in the Hereafter, and save us from the punishment of the Fire.',
-    source:  'Surah Al-Baqarah 2:201'
-  },
-  {
-    label:   "Du'a for Well-being",
-    arabic:  'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ',
-    translit:"Allahumma inni as'aluka al-'afiyata fid-dunya wal-akhira",
-    meaning: 'O Allah, I ask You for well-being in this world and in the Hereafter.',
-    source:  'Ibn Majah 3871'
-  },
-  {
-    label:   'Dhikr — Beloved to Allah',
-    arabic:  'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
-    translit:"SubhanAllahi wa bihamdihi, SubhanAllahil-'Adhim",
-    meaning: 'Glory be to Allah and His is the praise; Glory be to Allah the Magnificent.',
-    source:  'Sahih Bukhari 6682 · Two phrases light on the tongue, heavy on the scale'
-  },
-  {
-    label:   'Sayyid al-Istighfar',
-    arabic:  'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ',
-    translit:"Allahumma anta Rabbi la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata't",
-    meaning: 'O Allah, You are my Lord. There is no god but You. You created me and I am Your servant. I am upon Your covenant and promise as best I can.',
-    source:  'Sahih Bukhari 6306 · Master supplication for forgiveness'
-  },
-  {
-    label:   "Du'a When Leaving Home",
-    arabic:  'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
-    translit:"Bismillah, tawakkaltu 'ala Allah, wa la hawla wa la quwwata illa billah",
-    meaning: 'In the name of Allah, I place my trust in Allah, and there is no power or strength except with Allah.',
-    source:  'Abu Dawud 5095 · Before leaving the house'
-  },
-  {
-    label:   "Du'a Before Sleeping",
-    arabic:  'اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا',
-    translit:"Allahumma bismika amutu wa ahya",
-    meaning: 'O Allah, in Your name I die and I live.',
-    source:  'Sahih Bukhari 6312 · Recite before sleep'
-  },
+// ═══════════════════════════════════════
+//  DAILY DU'A — 12 authentic du'as
+// ═══════════════════════════════════════
+const duas=[
+  {label:"Morning Du'a",
+   arabic:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ',
+   translit:"Allahumma inni a'udhu bika minal-hammi wal-hazan, wa a'udhu bika minal-'ajzi wal-kasal",
+   meaning:'O Allah, I seek refuge in You from worry and grief, and from incapacity and laziness.',
+   source:'Sahih Al-Bukhari 6369'},
+  {label:'Protection Du\'a',
+   arabic:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+   translit:"Bismillahilladhi la yadurru ma'a ismihi shay'un fil-ardi wala fis-sama', wa huwa as-Sami'ul-'Alim",
+   meaning:'In the name of Allah, with Whose name nothing can harm in the earth or in the heavens, and He is All-Hearing, All-Knowing.',
+   source:'Abu Dawud 5088 · Say 3×'},
+  {label:"Du'a for Knowledge",
+   arabic:'رَبِّ زِدْنِي عِلْمًا',
+   translit:"Rabbi zidni 'ilma",
+   meaning:'My Lord, increase me in knowledge.',
+   source:'Surah Ta-Ha 20:114'},
+  {label:'Most Comprehensive Du\'a',
+   arabic:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+   translit:"Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhab an-nar",
+   meaning:'Our Lord, grant us good in this world and good in the Hereafter, and save us from the punishment of the Fire.',
+   source:'Surah Al-Baqarah 2:201'},
+  {label:"Du'a for Deen & Dunya",
+   arabic:'اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي',
+   translit:"Allahumma aslih li dini alladhi huwa 'ismatu amri, wa aslih li dunyaya allati fiha ma'ashi",
+   meaning:'O Allah, make good my religion which is the safeguard of my affair, and make good my worldly life in which I live.',
+   source:'Sahih Muslim 2720'},
+  {label:"Du'a for Well-being",
+   arabic:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ',
+   translit:"Allahumma inni as'aluka al-'afiyata fid-dunya wal-akhira",
+   meaning:'O Allah, I ask You for well-being in this world and in the Hereafter.',
+   source:'Ibn Majah 3871'},
+  {label:'Beloved Dhikr',
+   arabic:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
+   translit:"SubhanAllahi wa bihamdihi, SubhanAllahil-'Adhim",
+   meaning:'Glory be to Allah and His is the praise; Glory be to Allah the Magnificent.',
+   source:'Sahih Bukhari 6682 · Light on tongue, heavy on the scale'},
+  {label:'Sayyid al-Istighfar',
+   arabic:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ',
+   translit:"Allahumma anta Rabbi la ilaha illa anta, khalaqtani wa ana 'abduka",
+   meaning:'O Allah, You are my Lord, there is no god but You. You created me and I am Your servant.',
+   source:'Sahih Bukhari 6306 · Master supplication for forgiveness'},
+  {label:"Du'a When Leaving Home",
+   arabic:'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+   translit:"Bismillah, tawakkaltu 'ala Allah, wa la hawla wa la quwwata illa billah",
+   meaning:'In the name of Allah, I place my trust in Allah, and there is no power or strength except with Allah.',
+   source:'Abu Dawud 5095 · Before leaving home'},
+  {label:"Du'a Before Sleep",
+   arabic:'اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا',
+   translit:"Allahumma bismika amutu wa ahya",
+   meaning:'O Allah, in Your name I die and I live.',
+   source:'Sahih Bukhari 6312'},
+  {label:"Du'a After Adhan",
+   arabic:'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ',
+   translit:"Allahumma Rabba hadhihi-d-da'wati-t-tammati was-salati-l-qa'imati, ati Muhammadan al-wasilata",
+   meaning:'O Allah, Lord of this perfect call and established prayer, grant Muhammad the means of nearness.',
+   source:'Sahih Bukhari 614'},
+  {label:"Du'a for Parents",
+   arabic:'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',
+   translit:"Rabbi-ghfir li wa li-walidayya wa-rhamhuma kama rabbayani saghira",
+   meaning:'My Lord, forgive me and my parents, and have mercy on them as they raised me when I was young.',
+   source:'Surah Al-Isra 17:24'},
 ];
 
-// Rotate daily based on day of year
-const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(),0,0)) / 86400000);
-let duaIdx = dayOfYear % duas.length;
-
-function showDua() {
-  const d = duas[duaIdx];
-  document.getElementById('dua-lbl').textContent      = `Daily Du'a · ${d.label} (${duaIdx+1}/${duas.length})`;
-  document.getElementById('dua-arabic').textContent   = d.arabic;
-  document.getElementById('dua-translit').textContent = d.translit;
-  document.getElementById('dua-meaning').textContent  = d.meaning;
-  document.getElementById('dua-source').textContent   = d.source;
+const dayOfYear=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000);
+let duaIdx=dayOfYear%duas.length;
+function showDua(){
+  const d=duas[duaIdx];
+  document.getElementById('dua-label').textContent=d.label;
+  document.getElementById('dua-arabic').textContent=d.arabic;
+  document.getElementById('dua-translit').textContent=d.translit;
+  document.getElementById('dua-meaning').textContent=d.meaning;
+  document.getElementById('dua-source').textContent=d.source+' · '+(duaIdx+1)+'/'+duas.length;
 }
-function nextDua() { duaIdx = (duaIdx + 1) % duas.length; showDua(); }
-function prevDua() { duaIdx = (duaIdx - 1 + duas.length) % duas.length; showDua(); }
+function nextDua(){duaIdx=(duaIdx+1)%duas.length;showDua();}
+function prevDua(){duaIdx=(duaIdx-1+duas.length)%duas.length;showDua();}
 showDua();
 
-// ── QUOTES ───────────────────────────────────
-const quotes = [
+// ═══════════════════════════════════════
+//  QUOTES
+// ═══════════════════════════════════════
+const quotes=[
   {t:"The secret of getting ahead is getting started.",a:"Mark Twain"},
   {t:"Do what you can, with what you have, where you are.",a:"Theodore Roosevelt"},
   {t:"In the middle of every difficulty lies opportunity.",a:"Albert Einstein"},
   {t:"It does not matter how slowly you go as long as you do not stop.",a:"Confucius"},
   {t:"An investment in knowledge pays the best interest.",a:"Benjamin Franklin"},
-  {t:"The best time to plant a tree was 20 years ago. The second best is now.",a:"Chinese Proverb"},
-  {t:"You are never too old to set another goal or dream a new dream.",a:"C.S. Lewis"},
-  {t:"Life is what happens when you're busy making other plans.",a:"John Lennon"},
+  {t:"You are never too old to set another goal or to dream a new dream.",a:"C.S. Lewis"},
+  {t:"Whoever Allah guides, none can misguide; and whoever He misguides, none can guide.",a:"Quran 39:37"},
+  {t:"Verily, with hardship comes ease.",a:"Quran 94:6"},
+  {t:"And He found you lost and guided you.",a:"Quran 93:7"},
+  {t:"So remember Me; I will remember you.",a:"Quran 2:152"},
 ];
-let qIdx = 0;
-function showQuote() {
-  const q = quotes[qIdx % quotes.length]; qIdx++;
-  document.getElementById('q-text').textContent   = q.t;
-  document.getElementById('q-author').textContent = '— ' + q.a;
+let qIdx=Math.floor(Math.random()*quotes.length);
+function showQuote(){
+  const q=quotes[qIdx%quotes.length]; qIdx++;
+  document.getElementById('q-text').textContent=q.t;
+  document.getElementById('q-auth').textContent='— '+q.a;
 }
 showQuote();
-setInterval(showQuote, 5 * 60 * 1000);
+setInterval(showQuote,5*60*1000);
 
-// ── BLINK keyframe ────────────────────────────
-const s = document.createElement('style');
-s.textContent = '@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}';
+// init blink animation
+const s=document.createElement('style');
+s.textContent='@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}';
 document.head.appendChild(s);
 </script>
 </body>
